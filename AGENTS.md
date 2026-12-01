@@ -6,4 +6,4 @@
   sh run/build-linux.sh
   sh run/run-linux.sh
   ```
-
+- Commit and push progress.
