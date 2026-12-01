@@ -1,8 +1,7 @@
 #define IDE_SYNTAX_HL 0
 #define IMPLEMENT_ALL 1
-#define STB_TRUETYPE_IMPLEMENTATION
-#include "3rd/stb_truetype.h"
 #include "common.h"
+#define GUI_IMPLEMENTATION 1
 #include "gui/gui.h"
 #include "game/main.h"
 #include "labs/lab_utils.h"
@@ -46,7 +45,10 @@ int main(void) {
     static Texture2D wp_voronoi;
 
     gui_state   = GUI_MakeStateDefault(screen_max);
-    gui_setup   = GUI_LoadSetupDefault();
+    gui_setup   = GUI_LoadSetupFromAssets((GUI_AssetPaths){
+        .font_root = BROKY_FNT_ROOT,
+        .icon_root = BROKY_ICO_ROOT
+    });
     gui_temp    = GUI_MakeTempDefault();
     icons       = gui_setup.icons.icons;
     wp_voronoi  = GenerateVoronoiTexture((int)screen_max.x, (int)screen_max.y);
@@ -256,6 +258,8 @@ int main(void) {
 
     GAME_DestroyPhysics(&game_state);
     Labs_Unload(&labs);
+    GUI_UnloadSetup(&gui_setup);
+    GUI_UnloadState(&gui_state);
     CloseWindow();
     return 0;
 }

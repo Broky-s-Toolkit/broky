@@ -7,3 +7,7 @@
 [submodule "lib/3rd/raylib"]
 	path = lib/3rd/raylib
 	url = https://github.com/raysan5/raylib.git
+[submodule "lib/gui"]
+	path = lib/gui
+	url = https://github.com/Broky-s-Toolkit/gui.git
+	branch = main
