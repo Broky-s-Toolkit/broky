@@ -49,6 +49,10 @@ int main(void) {
         .font_root = BROKY_FNT_ROOT,
         .icon_root = BROKY_ICO_ROOT
     });
+    gui_setup.icons.icons.Face = LoadTexture(BROKY_ICO_ROOT "/face.png");
+    gui_setup.icons.icons.Dog = LoadTexture(BROKY_ICO_ROOT "/dog.png");
+    gui_setup.cursors[EGUI_Cursor_AGS].texture = LoadTexture(BROKY_ICO_ROOT "/cursor.png");
+    gui_setup.owns_cursors[EGUI_Cursor_AGS] = gui_setup.cursors[EGUI_Cursor_AGS].texture.id != 0;
     gui_temp    = GUI_MakeTempDefault();
     icons       = gui_setup.icons.icons;
     wp_voronoi  = GenerateVoronoiTexture((int)screen_max.x, (int)screen_max.y);
